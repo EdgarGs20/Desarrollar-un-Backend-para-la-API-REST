@@ -1,0 +1,279 @@
+/* ==========================================
+   RESET Y CONFIGURACIÓN BASE
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ==========================================
+   CONTENEDOR PRINCIPAL
+   ========================================== */
+#app {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* ==========================================
+   CABECERA
+   ========================================== */
+h1 {
+    background: linear-gradient(135deg, #2c3e50, #3498db);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    font-size: 2.5em;
+    margin-bottom: 0;
+}
+
+/* ==========================================
+   ÁREA DE FORMULARIO
+   ========================================== */
+#form-tarea {
+    padding: 30px;
+    background: #f8f9fa;
+    display: flex;
+    gap: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+#nueva-tarea {
+    flex: 1;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1.1em;
+    transition: border-color 0.3s;
+}
+
+/* Estado enfocado del input */
+#nueva-tarea:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+/* Botón principal del formulario */
+#form-tarea button {
+    padding: 15px 30px;
+    background: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+#form-tarea button:hover {
+    background: #219a52;
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   CONTENEDOR DE TAREAS
+   ========================================== */
+#lista-tareas {
+    padding: 20px;
+    min-height: 200px;
+}
+
+/* ==========================================
+   TARJETAS DE TAREA INDIVIDUAL
+   ========================================== */
+.tarea {
+    background: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    border-left: 4px solid #3498db;
+}
+
+/* Efecto hover en tareas */
+.tarea:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Estilo para tareas completadas */
+.tarea.completada {
+    border-left-color: #27ae60;
+    opacity: 0.8;
+}
+
+.tarea span {
+    font-size: 1.1em;
+    flex: 1;
+}
+
+/* ==========================================
+   GRUPO DE BOTONES DE ACCIÓN
+   ========================================== */
+.botones-tarea {
+    display: flex;
+    gap: 10px;
+}
+
+/* ==========================================
+   BOTONES GENERALES
+   ========================================== */
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+/* Botón de completar tarea */
+.completar {
+    background: #27ae60;
+    color: white;
+}
+
+/* Botón de eliminar tarea */
+.eliminar {
+    background: #e74c3c;
+    color: white;
+}
+
+/* Efecto hover en todos los botones */
+button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+/* ==========================================
+   PANEL DE ESTADÍSTICAS
+   ========================================== */
+.estadisticas {
+    background: #f8f9fa;
+    padding: 25px;
+    border-top: 1px solid #eee;
+}
+
+.estadisticas h3 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* Grid de estadísticas */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    text-align: center;
+}
+
+/* Tarjetas individuales de estadísticas */
+.stat {
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Colores distintivos para cada estadística */
+.stat.total {
+    border-top: 4px solid #3498db;
+}
+
+.stat.completadas {
+    border-top: 4px solid #27ae60;
+}
+
+.stat.pendientes {
+    border-top: 4px solid #f39c12;
+}
+
+.stat.progreso {
+    border-top: 4px solid #9b59b6;
+}
+
+/* Estado vacío del panel de estadísticas */
+.estadisticas-vacio {
+    text-align: center;
+    padding: 30px;
+    color: #7f8c8d;
+    font-size: 1.2em;
+}
+
+/* ==========================================
+   ANIMACIONES Y TRANSICIONES
+   ========================================== */
+
+/* Animación de entrada desde la derecha */
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Animación de salida hacia la derecha */
+@keyframes slideOutRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+/* ==========================================
+   DISEÑO RESPONSIVE PARA MÓVILES
+   ========================================== */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    /* Formulario en columna para móviles */
+    #form-tarea {
+        flex-direction: column;
+    }
+
+    /* Tareas en columna para móviles */
+    .tarea {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .botones-tarea {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Grid de estadísticas ajustado */
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}

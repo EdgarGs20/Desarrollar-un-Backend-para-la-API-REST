@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Tareas</title>
+    <link rel="stylesheet" href="estilos-tareas-v2.css">
+</head>
+<body>
+    <!-- Contenedor principal de la aplicación -->
+    <div id="app">
+        <!-- Encabezado -->
+        <h1>📋 Mi Lista de Tareas</h1>
+        
+        <!-- Formulario para agregar nuevas tareas -->
+        <form id="form-tarea">
+            <input 
+                type="text" 
+                id="nueva-tarea" 
+                placeholder="Escribe una nueva tarea..." 
+                autocomplete="off"
+            >
+            <button type="submit">+ Agregar Tarea</button>
+        </form>
+        
+        <!-- Contenedor donde se mostrarán las tareas -->
+        <div id="lista-tareas"></div>
+        
+        <!-- Panel de estadísticas -->
+        <div id="estadisticas">
+            <div class="estadisticas-vacio">
+                No tienes tareas registradas. ¡Crea una nueva!
+            </div>
+        </div>
+    </div>
+
+    <!-- Script de JavaScript -->
+    <script src="app-tareas-v1.js"></script>
+</body>
+</html>
